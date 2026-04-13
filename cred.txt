@@ -1,0 +1,20 @@
+Bed_01="a7wLdve3pne91qtBMtjm"
+Bed_02="fscVDzr7f7GtMpWUKzhC"
+Bed_03="wOsP7nTptKxcH49igFdy"
+
+Edge key="58ded8cb-5e8f-a1a7-24c5-b41e7ce0d538"
+Edge secret="o07ggvu4enitzb9hbaex"
+
+3.3 Open your browser and go to http://localhost:8080. You should see the ThingsBoard login page.
+Login with:
+
+Email: sysadmin@thingsboard.org
+Password: sysadmin
+
+It will immediately ask you to change the password — set something you'll remember, like Admin1234!.
+3.4 Now switch to the Tenant Administrator account (this is the account you'll actually use for everything):
+
+Email: tenant@thingsboard.org
+Password: tenant
+
+curl "http://localhost:8081/api/v1/a7wLdve3pne91qtBMtjm/attributes?sharedKeys=model_version"

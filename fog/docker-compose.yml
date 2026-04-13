@@ -1,0 +1,46 @@
+services:
+  edge-db:
+    image: postgres:16-alpine
+    container_name: edge-db
+    restart: unless-stopped
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: tb_edge
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: postgres
+    volumes:
+      - edge-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tb_edge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  tb-edge:
+    image: thingsboard/tb-edge:latest
+    container_name: thingsboard-fog
+    restart: unless-stopped
+    platform: linux/amd64
+    depends_on:
+      edge-db:
+        condition: service_healthy
+    ports:
+      - "8081:8080"
+      - "1884:1883"
+    environment:
+      CLOUD_ROUTING_KEY: "58ded8cb-5e8f-a1a7-24c5-b41e7ce0d538"
+      CLOUD_ROUTING_SECRET: "o07ggvu4enitzb9hbaex"
+      CLOUD_RPC_HOST: "host.docker.internal"
+      CLOUD_RPC_PORT: "7070"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://edge-db:5432/tb_edge"
+      SPRING_DATASOURCE_USERNAME: "postgres"
+      SPRING_DATASOURCE_PASSWORD: "password"
+      JAVA_OPTS: "-Xms512M -Xmx1G"
+    volumes:
+      - tb-edge-data:/data
+      - tb-edge-logs:/var/log/tb-edge
+
+volumes:
+  edge-db-data:
+  tb-edge-data:
+  tb-edge-logs:

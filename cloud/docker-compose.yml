@@ -1,0 +1,37 @@
+
+version: '3.8'
+
+services:
+
+  thingsboard:
+
+    image: thingsboard/tb-postgres:latest
+
+    container_name: thingsboard-cloud
+
+    restart: unless-stopped
+
+    ports:
+
+      - "8080:9090"      # Web UI
+
+      - "1883:1883"      # MQTT (edge devices publish here)
+
+      - "7070:7070"      # Edge RPC port (TB Edge connects here)
+
+    environment:
+
+      TB_QUEUE_TYPE: in-memory
+
+    volumes:
+
+      - tb-data:/data
+
+      - tb-logs:/var/log/thingsboard
+
+volumes:
+
+  tb-data:
+
+  tb-logs:
+
